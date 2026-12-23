@@ -52,9 +52,9 @@ const SEVERITY_PREFIX: Record<string, string> = { critical: '🔴', warning: '�
  * Format a single website's digest as a Markdown section.
  */
 function formatWebsiteSection(site: DigestWebsite, fetchedAt: string): string {
-  const trafficArrow = TREND_ARROW[site.traffic.trend];
+  const trafficArrow = site.traffic.trend ? TREND_ARROW[site.traffic.trend] : undefined;
   const deltaStr =
-    site.traffic.visitorsDelta !== null
+    site.traffic.visitorsDelta !== null && trafficArrow
       ? ` ${trafficArrow} ${Math.abs(site.traffic.visitorsDelta)}%`
       : '';
 
@@ -95,11 +95,25 @@ function formatWebsiteSection(site: DigestWebsite, fetchedAt: string): string {
   const citedIn = site.aiVisibility.citedIn ?? [];
   const citedInStr = citedIn.length > 0 ? `🤖 Cited in: ${citedIn.join(', ')}` : '';
 
+  // An empty value means "could not be measured", never zero: say so instead of printing a number.
+  const { visitors, trafficStateReason } = site.traffic;
+  const trafficStr =
+    visitors === null
+      ? `Traffic not measured${trafficStateReason ? ` (${trafficStateReason})` : ''}`
+      : `Traffic ${visitors.toLocaleString()}${deltaStr}${aioStr}`;
+  const { mentionScore } = site.aiVisibility;
+  const visibilityStr = mentionScore === null ? 'AI Visibility not measured yet' : `AI Visibility ${mentionScore}/100${dviStr}`;
+  const { tracked, improved, declined, stateReason } = site.keywords;
+  const movementStr =
+    improved === null || declined === null
+      ? `movement: ${stateReason ?? 'not comparable yet'}`
+      : `${improved} improved · ${declined} declined`;
+
   const lines = [
-    `**${site.domain}** · Traffic ${site.traffic.visitors.toLocaleString()}${deltaStr}${aioStr} · AI Visibility ${site.aiVisibility.mentionScore}/100${dviStr} · Overall lab score ${labScoreStr}${labScoreDeltaStr}`,
+    `**${site.domain}** · ${trafficStr} · ${visibilityStr} · Overall lab score ${labScoreStr}${labScoreDeltaStr}`,
     citedInStr,
-    site.keywords.tracked > 0
-      ? `📊 Keywords: ${site.keywords.tracked} tracked · ${site.keywords.improved} improved · ${site.keywords.declined} declined`
+    tracked > 0
+      ? `📊 Keywords: ${tracked} tracked · ${movementStr}`
       : '',
     topMoverStr,
     alertsStr,
