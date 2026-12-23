@@ -58,8 +58,9 @@ function formatWebsiteSection(site: DigestWebsite, fetchedAt: string): string {
       ? ` ${trafficArrow} ${Math.abs(site.traffic.visitorsDelta)}%`
       : '';
 
-  const seoStr = site.seoScore !== null ? `${site.seoScore}` : 'N/A';
-  const seoDeltaStr =
+  // `seoScore` is the mean of four lab scores, not an SEO grade: named as the brief and the email name it.
+  const labScoreStr = site.seoScore !== null ? `${site.seoScore}` : 'not measured yet';
+  const labScoreDeltaStr =
     site.seoScoreDelta !== null
       ? ` (${site.seoScoreDelta > 0 ? '+' : ''}${site.seoScoreDelta})`
       : '';
@@ -95,7 +96,7 @@ function formatWebsiteSection(site: DigestWebsite, fetchedAt: string): string {
   const citedInStr = citedIn.length > 0 ? `🤖 Cited in: ${citedIn.join(', ')}` : '';
 
   const lines = [
-    `**${site.domain}** · Traffic ${site.traffic.visitors.toLocaleString()}${deltaStr}${aioStr} · AI Visibility ${site.aiVisibility.mentionScore}/100${dviStr} · SEO Score ${seoStr}${seoDeltaStr}`,
+    `**${site.domain}** · Traffic ${site.traffic.visitors.toLocaleString()}${deltaStr}${aioStr} · AI Visibility ${site.aiVisibility.mentionScore}/100${dviStr} · Overall lab score ${labScoreStr}${labScoreDeltaStr}`,
     citedInStr,
     site.keywords.tracked > 0
       ? `📊 Keywords: ${site.keywords.tracked} tracked · ${site.keywords.improved} improved · ${site.keywords.declined} declined`

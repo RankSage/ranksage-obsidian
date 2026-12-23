@@ -9,7 +9,7 @@ RankSage joins what AI answer engines say about your brand with Google Search Co
 - **Auto-inject on startup** — your brief is waiting every morning when you open Obsidian
 - **Cursor-style AI visibility** — see your brand's mention score across ChatGPT, Perplexity, Gemini
 - **Keyword movers** — top-improving and declining keywords at a glance
-- **Alerts** — severity-ranked: traffic drops, SEO score issues, low AI visibility
+- **Alerts** — severity-ranked: traffic drops, a low overall lab score, low AI visibility
 - **Replace-on-rerun** — re-fetching never duplicates content
 - **Graceful degradation** — shows last cached brief with a staleness warning if offline
 
