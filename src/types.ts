@@ -57,9 +57,11 @@ export interface DigestWebsite {
   name: string;
   dashboardUrl: string;
   traffic: {
-    visitors: number;
+    /** Null, never 0, when traffic could not be read; `trafficStateReason` says why. */
+    visitors: number | null;
+    trafficStateReason?: string | null;
     visitorsDelta: number | null;
-    trend: 'up' | 'down' | 'stable';
+    trend: 'up' | 'down' | 'stable' | null;
     /** AIO-adjusted reachable visitors (P1.5 Traffic Reality). Negative delta = AIO is eating clicks. */
     aioAdjustedVisitors?: number | null;
     /** % difference between AIO-adjusted and traditional expected clicks (efficiency ratio − 1). */
@@ -67,12 +69,15 @@ export interface DigestWebsite {
   };
   keywords: {
     tracked: number;
-    improved: number;
-    declined: number;
+    /** Null, never 0, when there are no two checks to compare; `stateReason` says why. */
+    improved: number | null;
+    declined: number | null;
+    stateReason?: string | null;
     topMover: { keyword: string; positionDelta: number } | null;
   };
   aiVisibility: {
-    mentionScore: number;
+    /** Null when AI visibility has never been measured for this website. */
+    mentionScore: number | null;
     mentionDelta: number | null;
     aiModelsTracked: number;
     /** Discovery Vulnerability Index (0–100): non-branded traffic at risk from AIO. */
